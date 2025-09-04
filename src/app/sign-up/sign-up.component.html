@@ -1,0 +1,41 @@
+<form [formGroup]="signUpForm" class="form-container" (ngSubmit)="onSignUp()">
+  <h2>Sign up</h2>
+
+  <div class="form-group">
+    <label for="username">Username</label>
+    <input id="username" type="text" formControlName="username" />
+    <form-error
+      [form]="signUpForm"
+      fieldName="username"
+      [errorMessages]="{ required: 'Username is required.' }"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="email">E-mail</label>
+    <input id="email" type="email" formControlName="email" />
+    <form-error
+      [form]="signUpForm"
+      fieldName="email"
+      [errorMessages]="{
+        required: 'E-mail is required.',
+        email: 'Invalid e-mail format.'
+      }"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password"/>
+    <form-error
+      [form]="signUpForm"
+      fieldName="password"
+      [errorMessages]="{
+        required: 'Password is required.',
+        minlength: 'Password must be at least 6 characters.'
+      }"
+    />
+  </div>
+
+  <button type="submit" [disabled]="!signUpForm.valid">Sign up</button>
+</form>

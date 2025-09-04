@@ -1,0 +1,3 @@
+<div *ngIf="form.get(fieldName)?.invalid && form.get(fieldName)?.touched">
+  <label class="alert-label">{{ errorMessage }}</label>
+</div>
